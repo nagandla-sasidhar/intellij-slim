@@ -1,0 +1,81 @@
+<idea-plugin>
+  <id>dev.slim.intellij</id>
+  <name>SLIM Language</name>
+  <version>1.0.0</version>
+  <vendor email="hello@slim-format.dev" url="https://slim-format.dev">SLIM Format</vendor>
+
+  <description><![CDATA[
+    <h2>SLIM — Structured LLM Instruction Markup</h2>
+    <p>
+      Syntax highlighting, code folding, and color customization for <b>.slm</b> files.
+      SLIM is a token-efficient AI document format that replaces Markdown for prompts,
+      agent configs, and tool schemas.
+    </p>
+    <h3>Features</h3>
+    <ul>
+      <li>Full syntax highlighting for all SLIM constructs</li>
+      <li>Code folding on <code>=== BLOCK</code> / <code>=== /BLOCK</code> regions</li>
+      <li>Color customization via Settings → Editor → Color Scheme → SLIM</li>
+      <li>Highlights: @headers, @+LLM-headers, ~ comments, === blocks, > directives, $variables, :schemas</li>
+    </ul>
+    <h3>Quick Reference</h3>
+    <ul>
+      <li><code>@key: value</code> — orchestrator metadata (stripped from LLM)</li>
+      <li><code>@+key: value</code> — LLM-visible header</li>
+      <li><code>~ comment</code> — stripped from LLM</li>
+      <li><code>=== BLOCK [type] … === /BLOCK</code> — named block zone</li>
+      <li><code>&gt; CALL fn()</code> — agent directive</li>
+      <li><code>$var</code> — variable reference</li>
+      <li><code>:tool_name</code> — schema definition</li>
+    </ul>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <b>1.0.0</b> — Initial release. Full syntax highlighting for SLIM v1.0 spec.
+  ]]></change-notes>
+
+  <idea-version since-build="232" until-build="251.*"/>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+
+    <!-- File type registration -->
+    <fileType
+      name="SLIM"
+      language="SLIM"
+      implementationClass="dev.slim.SLIMFileType"
+      extensions="slm"
+      fieldName="INSTANCE" />
+
+    <!-- Syntax highlighting -->
+    <lang.syntaxHighlighterFactory
+      language="SLIM"
+      implementationClass="dev.slim.SLIMSyntaxHighlighterFactory" />
+
+    <!-- Color settings page -->
+    <colorSettingsPage
+      implementation="dev.slim.SLIMColorSettingsPage" />
+
+    <!-- Parser definition (required for language registration) -->
+    <lang.parserDefinition
+      language="SLIM"
+      implementationClass="dev.slim.SLIMParserDefinition" />
+
+    <!-- Code folding: collapse === BLOCK … === /BLOCK -->
+    <lang.foldingBuilder
+      language="SLIM"
+      implementationClass="dev.slim.SLIMFoldingBuilder" />
+
+    <!-- Bracket matcher for [ ] and ( ) -->
+    <lang.bracketMatcher
+      language="SLIM"
+      implementationClass="dev.slim.SLIMBracketMatcher" />
+
+    <!-- Commenter: ~ is line comment -->
+    <lang.commenter
+      language="SLIM"
+      implementationClass="dev.slim.SLIMCommenter" />
+
+  </extensions>
+</idea-plugin>
