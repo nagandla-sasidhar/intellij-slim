@@ -15,8 +15,7 @@ class SLIMColorSettingsPage : ColorSettingsPage {
         AttributesDescriptor("Header//Header value",               SLIMHighlighterColors.HEADER_VALUE),
         AttributesDescriptor("Header//At-sign (@)",                SLIMHighlighterColors.AT_SIGN),
         AttributesDescriptor("Body//Comment (~)",                  SLIMHighlighterColors.COMMENT),
-        AttributesDescriptor("Body//Block start (=== NAME)",       SLIMHighlighterColors.BLOCK_START),
-        AttributesDescriptor("Body//Block end (=== /NAME)",        SLIMHighlighterColors.BLOCK_END),
+        AttributesDescriptor("Body//Section (::NAME or :::NAME)",  SLIMHighlighterColors.BLOCK_START),
         AttributesDescriptor("Body//Directive (> CALL…)",          SLIMHighlighterColors.DIRECTIVE),
         AttributesDescriptor("Body//Schema definition (:tool)",    SLIMHighlighterColors.SCHEMA_DEF),
         AttributesDescriptor("Body//Heading (# text)",             SLIMHighlighterColors.HEADING),
@@ -25,7 +24,7 @@ class SLIMColorSettingsPage : ColorSettingsPage {
 
     private val DEMO = """
 ~ SLIM colour settings demo
-@slim: 1.0
+@slim: 2.0
 @model: claude-opus-4-7
 @retry: 3
 @+agent: SecurityBot
@@ -34,9 +33,8 @@ class SLIMColorSettingsPage : ColorSettingsPage {
 # Role
 You are ${'$'}agent, reviewing ${'$'}task.
 
-=== CONTEXT [markdown]
+::CONTEXT markdown
 PR title: Fix auth flow
-=== /CONTEXT
 
 > CALL analyze(id: ${'$'}task, depth: full)
 > ASSERT ${'$'}result.passed == true

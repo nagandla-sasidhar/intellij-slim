@@ -10,50 +10,50 @@ import com.intellij.psi.PsiElement
 
 class SLIMFoldingBuilder : FoldingBuilderEx(), DumbAware {
 
-    private val OPEN_RE  = Regex("""^===\s+([A-Z][A-Z0-9_]*)""")
-    private val CLOSE_RE = Regex("""^===\s+/([A-Z][A-Z0-9_]*)""")
+    private fun isSectionOpen(t: String): Boolean =
+        (t.startsWith(":::") && !t.startsWith("::::") && t.length > 3 && t[3].isLetter()) ||
+        (t.startsWith("::") && !t.startsWith(":::") && t.length > 2 && t[2].isLetter())
 
     override fun buildFoldRegions(root: PsiElement, document: Document, quick: Boolean): Array<FoldingDescriptor> {
-        val text    = document.text
-        val lines   = text.lines()
+        val lines   = document.text.lines()
         val results = mutableListOf<FoldingDescriptor>()
-        val stack   = mutableListOf<Pair<String, Int>>()  // (blockName, lineStart)
-        var pos = 0
+        var openLine: Int? = null
 
         for ((i, line) in lines.withIndex()) {
-            val t = line.trim()
-            val mOpen  = OPEN_RE.find(t)
-            val mClose = CLOSE_RE.find(t)
-
-            when {
-                mClose != null -> {
-                    val name = mClose.groupValues[1]
-                    val idx  = stack.indexOfLast { it.first == name }
-                    if (idx >= 0) {
-                        val (_, startLine) = stack.removeAt(idx)
-                        val startOff = document.getLineStartOffset(startLine)
-                        val endOff   = document.getLineEndOffset(i)
-                        if (endOff > startOff) {
-                            val node = root.node
-                            val range = TextRange(startOff, endOff)
-                            results.add(FoldingDescriptor(node, range))
-                        }
+            if (isSectionOpen(line.trim())) {
+                openLine?.let { startLine ->
+                    // end fold at line before this section opener
+                    val endLine = i - 1
+                    if (endLine > startLine) {
+                        val range = TextRange(
+                            document.getLineStartOffset(startLine),
+                            document.getLineEndOffset(endLine)
+                        )
+                        results.add(FoldingDescriptor(root.node, range))
                     }
                 }
-                mOpen != null -> {
-                    stack.add(Pair(mOpen.groupValues[1], i))
-                }
+                openLine = i
             }
-            pos += line.length + 1
+        }
+
+        // Close the last open section at end of file
+        openLine?.let { startLine ->
+            val lastLine = lines.size - 1
+            if (lastLine > startLine) {
+                val range = TextRange(
+                    document.getLineStartOffset(startLine),
+                    document.getLineEndOffset(lastLine)
+                )
+                results.add(FoldingDescriptor(root.node, range))
+            }
         }
 
         return results.toTypedArray()
     }
 
     override fun getPlaceholderText(node: ASTNode): String {
-        val text = node.text
-        val firstLine = text.lineSequence().firstOrNull()?.trim() ?: "==="
-        return "$firstLine … ==="
+        val firstLine = node.text.lineSequence().firstOrNull()?.trim() ?: "::"
+        return "$firstLine …"
     }
 
     override fun isCollapsedByDefault(node: ASTNode) = false

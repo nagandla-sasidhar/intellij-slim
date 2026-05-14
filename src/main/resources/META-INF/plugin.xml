@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>dev.slim.intellij</id>
   <name>SLIM Language</name>
-  <version>1.0.0</version>
+  <version>2.0.0</version>
   <vendor email="hello@slim-format.dev" url="https://slim-format.dev">SLIM Format</vendor>
 
   <description><![CDATA[
@@ -14,16 +14,17 @@
     <h3>Features</h3>
     <ul>
       <li>Full syntax highlighting for all SLIM constructs</li>
-      <li>Code folding on <code>=== BLOCK</code> / <code>=== /BLOCK</code> regions</li>
+      <li>Code folding on <code>::SECTION</code> regions (v2 — no close tag)</li>
       <li>Color customization via Settings → Editor → Color Scheme → SLIM</li>
-      <li>Highlights: @headers, @+LLM-headers, ~ comments, === blocks, > directives, $variables, :schemas</li>
+      <li>Highlights: @headers, @+LLM-headers, ~ comments, ::sections, > directives, $variables, :schemas</li>
     </ul>
     <h3>Quick Reference</h3>
     <ul>
       <li><code>@key: value</code> — orchestrator metadata (stripped from LLM)</li>
       <li><code>@+key: value</code> — LLM-visible header</li>
       <li><code>~ comment</code> — stripped from LLM</li>
-      <li><code>=== BLOCK [type] … === /BLOCK</code> — named block zone</li>
+      <li><code>::BLOCK type</code> — named section (v2, no close tag)</li>
+      <li><code>:::NESTED type</code> — nested section</li>
       <li><code>&gt; CALL fn()</code> — agent directive</li>
       <li><code>$var</code> — variable reference</li>
       <li><code>:tool_name</code> — schema definition</li>
@@ -31,6 +32,7 @@
   ]]></description>
 
   <change-notes><![CDATA[
+    <b>2.0.0</b> — SLIM v2.0: <code>::SECTION type</code> replaces <code>=== BLOCK [type] === /BLOCK</code>. Updated lexer, folding, and color scheme.
     <b>1.0.0</b> — Initial release. Full syntax highlighting for SLIM v1.0 spec.
   ]]></change-notes>
 
@@ -62,7 +64,7 @@
       language="SLIM"
       implementationClass="dev.slim.SLIMParserDefinition" />
 
-    <!-- Code folding: collapse === BLOCK … === /BLOCK -->
+    <!-- Code folding: collapse ::SECTION … (next ::SECTION or EOF) -->
     <lang.foldingBuilder
       language="SLIM"
       implementationClass="dev.slim.SLIMFoldingBuilder" />

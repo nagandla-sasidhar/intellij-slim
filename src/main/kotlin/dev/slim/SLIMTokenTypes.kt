@@ -15,8 +15,8 @@ object SLIMTokenTypes {
 
     // Body primitives
     @JvmField val COMMENT        = SLIMElementType("COMMENT")          // ~ text
-    @JvmField val BLOCK_START    = SLIMElementType("BLOCK_START")      // === NAME [type]
-    @JvmField val BLOCK_END      = SLIMElementType("BLOCK_END")        // === /NAME
+    @JvmField val BLOCK_START    = SLIMElementType("BLOCK_START")      // ::NAME type (or :::NAME for nested)
+    @JvmField val BLOCK_END      = SLIMElementType("BLOCK_END")        // unused in v2 (no close tag)
     @JvmField val DIRECTIVE      = SLIMElementType("DIRECTIVE")        // > KEYWORD args
     @JvmField val SCHEMA_DEF     = SLIMElementType("SCHEMA_DEF")       // :tool_name
     @JvmField val HEADING        = SLIMElementType("HEADING")          // # text

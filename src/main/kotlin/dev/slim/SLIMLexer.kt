@@ -115,10 +115,8 @@ class SLIMLexer : LexerBase() {
             t.startsWith("~") -> {
                 myPending.add(Triple(SLIMTokenTypes.COMMENT, offset, lineEnd))
             }
-            t.startsWith("=== /") -> {
-                myPending.add(Triple(SLIMTokenTypes.BLOCK_END, offset, lineEnd))
-            }
-            t.startsWith("===") -> {
+            (t.startsWith(":::") && !t.startsWith("::::") && t.length > 3 && t[3].isLetter()) ||
+            (t.startsWith("::") && !t.startsWith(":::") && t.length > 2 && t[2].isLetter()) -> {
                 myPending.add(Triple(SLIMTokenTypes.BLOCK_START, offset, lineEnd))
             }
             t.startsWith("> ") -> {
