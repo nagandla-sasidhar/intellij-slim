@@ -33,7 +33,7 @@ Search **"SLIM Language"** in Settings → Plugins → Marketplace (once publish
 | Feature | Description |
 |---|---|
 | Syntax highlighting | All SLIM constructs coloured |
-| Code folding | `=== BLOCK … === /BLOCK` regions collapse |
+| Code folding | `::SECTION` regions collapse |
 | Color customization | Settings → Editor → Color Scheme → SLIM |
 | Line commenting | `Ctrl+/` inserts `~ ` line comment |
 | File type icon | `.slm` files shown with SLIM icon |
@@ -46,11 +46,10 @@ Search **"SLIM Language"** in Settings → Plugins → Marketplace (once publish
 | `@+key` | Function declaration (teal) |
 | Header value | String (orange) |
 | `~ comment` | Line comment (green) |
-| `=== BLOCK` | Class name (purple) |
+| `::SECTION` | Class name (purple) |
 | `> DIRECTIVE` | Function call (yellow) |
 | `:schema` | Instance method (green) |
 | `$var` | Instance field (orange) |
-| `# Heading` | Label (white bold) |
 
 ## Customizing Colors
 
